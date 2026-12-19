@@ -971,6 +971,321 @@
         ]
       },
       {
+        "name": "callouts",
+        "systems": [
+          {
+            "elements": [
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"Starting engine 1\") end",
+                "name": "spkstarteng1",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"Starting engine 2\") end",
+                "name": "spkstarteng2",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"Starting engine 3\") end",
+                "name": "spkstarteng3",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"Starting engine 4\") end",
+                "name": "spkstarteng4",
+                "title": "speak",
+                "type": "custom"
+              }
+            ],
+            "name": "engines"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  " ",
+                  " ",
+                  " ",
+                  " ",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 1\") end",
+                "name": "spkcheckflaps1",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 2\") end",
+                "name": "spkcheckflaps2",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 3\") end",
+                "name": "spkcheckflaps3",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"speed check flaps full\") end",
+                "name": "spkcheckflaps4",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "set",
+                  " ",
+                  " ",
+                  " ",
+                  " "
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"speed check flaps up\") end",
+                "name": "spkcheckflapsup",
+                "title": "speak",
+                "type": "custom"
+              }
+            ],
+            "name": "flaps"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"gear down\") end",
+                "name": "spkgeardown",
+                "title": "speak",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"gear up\") end",
+                "name": "spkgearup",
+                "title": "<title>",
+                "type": "custom"
+              }
+            ],
+            "name": "gears"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"autobrake off\") end",
+                "name": "spkautobroff",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"takeoff thrust set\") end",
+                "name": "spkthrustset",
+                "title": "<title>",
+                "type": "custom"
+              }
+            ],
+            "name": "general"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"then thousand\") end",
+                "name": "spk10k",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"transition altitude\") end",
+                "name": "spktransalt",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"transition level\") end",
+                "name": "spktranslvl",
+                "title": "<title>",
+                "type": "custom"
+              }
+            ],
+            "name": "transition"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"rotate\") end",
+                "name": "spkrotatego",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"v 1\") end",
+                "name": "spkv1",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"v 2\") end",
+                "name": "spkv2",
+                "title": "<title>",
+                "type": "custom"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "chk",
+                  "set"
+                ],
+                "fcheck": "function (a) return true end",
+                "fset": "function (a) ng_speakNoText(0, \"go\") end",
+                "name": "spkvr",
+                "title": "<title>",
+                "type": "custom"
+              }
+            ],
+            "name": "vspeeds"
+          }
+        ]
+      },
+      {
         "name": "controls",
         "systems": [
           {
@@ -2803,17 +3118,16 @@
               {
                 "acts": [
                   "on",
-                  " ",
-                  " ",
+                  "off",
+                  "chk",
                   " ",
                   " "
                 ],
-                "cmdtgl": "openSAM/toggle_jwy",
-                "dref": "opensam/jetway/status",
-                "fcheck": "function (a) return a==1 end",
-                "fon": "function (a) if a == 2 then command_once(\"openSAM/toggle_jwy\") end end",
-                "name": "samjetwayundock",
-                "title": "Undock openSAM jetway",
+                "foff": "function (a) if ng_getBckVars():get(\"general:sgesstairs\") == 1 then command_once(\"sim/ground_ops/jetway\") ng_getBckVars():set(\"general:sgesstairs\",0) end end",
+                "fon": "function (a) if ng_getBckVars():get(\"general:sgesstairs\") == 0 then command_once(\"sim/ground_ops/jetway\") ng_getBckVars():set(\"general:sgesstairs\",1) end end",
+                "ftrans": "function (a) return ng_getBckVars():get(\"general:sgesstairs\") end",
+                "name": "xpjetwaydock",
+                "title": "Dock XP jetway",
                 "type": "custom"
               }
             ],
@@ -3030,104 +3344,34 @@
             "elements": [
               {
                 "acts": [
+                  "on",
+                  "off",
+                  "tgl",
                   "set",
-                  " ",
-                  " ",
-                  " ",
-                  ""
+                  "chk"
                 ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 1\") end",
-                "name": "spdchkflap1",
-                "title": "speak text",
-                "type": "custom"
+                "name": "externalstairs",
+                "title": "<title>",
+                "type": "undefined"
               },
               {
                 "acts": [
-                  "set",
-                  " ",
-                  " ",
-                  " ",
-                  ""
-                ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 2\") end",
-                "name": "spdchkflap2",
-                "title": "speak text",
-                "type": "custom"
-              },
-              {
-                "acts": [
-                  "set",
-                  " ",
-                  " ",
-                  " ",
-                  ""
-                ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"speed check flaps 3\") end",
-                "name": "spdchkflap3",
-                "title": "speak text",
-                "type": "custom"
-              },
-              {
-                "acts": [
-                  "set",
-                  " ",
-                  " ",
-                  " ",
-                  ""
-                ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"speed check flaps full\") end",
-                "name": "spdchkflap4",
-                "title": "speak text",
-                "type": "custom"
-              },
-              {
-                "acts": [
-                  "set",
-                  " ",
-                  " ",
-                  " ",
-                  ""
-                ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"speed check flaps up\") end",
-                "name": "spdchkflapup",
-                "title": "speak text",
-                "type": "custom"
-              },
-              {
-                "acts": [
-                  "set",
-                  " ",
-                  " ",
+                  "on",
+                  "off",
+                  "chk",
                   " ",
                   " "
                 ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"starting engine 1\") end",
-                "name": "startineng1",
-                "title": "starting engine 1",
-                "type": "custom"
-              },
-              {
-                "acts": [
-                  "set",
-                  " ",
-                  " ",
-                  " ",
-                  " "
-                ],
-                "fcheck": "function (a) return true end",
-                "fset": "function (a) ng_speakNoText(0, \"starting engine 2\") end",
-                "name": "startineng2",
-                "title": "starting engine 2",
+                "cmdtgl": "Simple_Ground_Equipment_and_Services/Toggle/StairsXPJ",
+                "foff": "function (a) if ng_getBckVars():get(\"general:sgesstairs\") == 1 then command_once(\"Simple_Ground_Equipment_and_Services/Toggle/StairsXPJ\") ng_getBckVars():set(\"general:sgesstairs\",0) end end",
+                "fon": "function (a) if ng_getBckVars():get(\"general:sgesstairs\") == 0 then command_once(\"Simple_Ground_Equipment_and_Services/Toggle/StairsXPJ\") ng_getBckVars():set(\"general:sgesstairs\",1) end end",
+                "ftrans": "function (a) return ng_getBckVars():get(\"general:sgesstairs\") end",
+                "name": "sgesstairs",
+                "title": "SGES Nark III",
                 "type": "custom"
               }
             ],
-            "name": "speak"
+            "name": "stairs"
           },
           {
             "elements": [

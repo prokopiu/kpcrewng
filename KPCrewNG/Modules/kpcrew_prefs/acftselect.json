@@ -2,6 +2,26 @@
   "acftselect": {
     "addons": [
       {
+        "name": "ASSP A300 B2-200",
+        "planeicao": "A30B",
+        "planetailnum": "",
+        "settings": {
+          "preficao": "DFLT",
+          "sopicao": "DFLT",
+          "sysicao": "DFLT"
+        }
+      },
+      {
+        "name": "Aerobask Dassault Falcon 8X",
+        "planeicao": "FA8X",
+        "planetailnum": "",
+        "settings": {
+          "preficao": "FA8X",
+          "sopicao": "FA8X",
+          "sysicao": "FA8X"
+        }
+      },
+      {
         "name": "Aerobask Epic E1000 G",
         "planeicao": "EPIC",
         "planetailnum": "E1000",
@@ -60,6 +80,16 @@
           "preficao": "DFLT",
           "sopicao": "DFLT",
           "sysicao": "DFLT"
+        }
+      },
+      {
+        "name": "Calibra A330-200",
+        "planeicao": "A332",
+        "planetailnum": "",
+        "settings": {
+          "preficao": "A33L",
+          "sopicao": "A33L",
+          "sysicao": "A33L"
         }
       },
       {
@@ -207,9 +237,9 @@
         "planeicao": "B742",
         "planetailnum": "",
         "settings": {
-          "preficao": "DFLT",
-          "sopicao": "DFLT",
-          "sysicao": "DFLT"
+          "preficao": "B742",
+          "sopicao": "B742",
+          "sysicao": "B742"
         }
       },
       {
@@ -395,11 +425,11 @@
       {
         "name": "Laminar C172",
         "planeicao": "C172",
-        "planetailnum": "N172SP",
+        "planetailnum": "",
         "settings": {
-          "preficao": "C172",
-          "sopicao": "GAAC",
-          "sysicao": "C172"
+          "preficao": "DFLT",
+          "sopicao": "DFLT",
+          "sysicao": "DFLT"
         }
       },
       {
@@ -417,9 +447,9 @@
         "planeicao": "C750",
         "planetailnum": "",
         "settings": {
-          "preficao": "DFLT",
-          "sopicao": "DFLT",
-          "sysicao": "DFLT"
+          "preficao": "C750",
+          "sopicao": "C750",
+          "sysicao": "C750"
         }
       },
       {

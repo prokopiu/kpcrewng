@@ -748,6 +748,19 @@
                 "name": "tempcontrol3",
                 "title": "Temp Control 3",
                 "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "1-sim/cond/midTempControl",
+                "name": "tempcontrol4",
+                "title": "<title>",
+                "type": "dataref"
               }
             ],
             "name": "tempcontrols"
@@ -994,8 +1007,8 @@
                   "set"
                 ],
                 "dref": "1-sim/AP/atSwitcher",
-                "foff": "function (a) set(\"1-sim/AP/atSwitcher\",1) end",
-                "fon": "function (a) set(\"1-sim/AP/atSwitcher\",0) end",
+                "foff": "function (a) set(\"1-sim/AP/atSwitcher\",1) set(\"1-sim/AP/atSwitcher/anim\",1) end",
+                "fon": "function (a) set(\"1-sim/AP/atSwitcher\",0) set(\"1-sim/AP/atSwitcher/anim\",0) end",
                 "ftrans": "function (a) return 1-a end",
                 "name": "autothrottle",
                 "title": "<title>",
@@ -1464,7 +1477,7 @@
                 ],
                 "cmddn": "1-sim/comm/AP/spdDN",
                 "cmdup": "1-sim/comm/AP/spdUP",
-                "dref": "1-sim/AP/spdSetting",
+                "dref": "757Avionics/ap/spd_act",
                 "incr": 1,
                 "max": 999,
                 "min": 0,
@@ -4104,11 +4117,39 @@
                   "set",
                   "chk"
                 ],
+                "dref": "sim/cockpit2/switches/custom_slider_on",
+                "indx": 3,
+                "name": "dooracargo767",
+                "title": "<title>",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
                 "cmdtgl": "laminar/B738/door/aft_cargo_toggle",
                 "dref": "sim/cockpit2/switches/custom_slider_on",
                 "indx": 7,
                 "name": "doorfcargo",
                 "title": "Forward Cargo",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "sim/cockpit2/switches/custom_slider_on",
+                "indx": 2,
+                "name": "doorfcargo767",
+                "title": "<title>",
                 "type": "dataref"
               },
               {
@@ -4179,6 +4220,20 @@
                 "indx": 2,
                 "name": "freighterdoor",
                 "title": "-F door",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "sim/cockpit2/switches/custom_slider_on",
+                "indx": 1,
+                "name": "freighterdoor767",
+                "title": "<title>",
                 "type": "dataref"
               }
             ],
@@ -4589,6 +4644,159 @@
                   "set",
                   "chk"
                 ],
+                "dref": "anim/9/button",
+                "name": "elechydpump1767",
+                "title": "Electric Hydraulic Pump LEFT",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/9/button/anim",
+                "name": "elechydpump1l767",
+                "title": "Electric Hydraulic Pump LEFT",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/10/button",
+                "name": "elechydpump2767",
+                "title": "Electric Hydraulic Pump RIGHT",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/10/button/anim",
+                "name": "elechydpump2l767",
+                "title": "Electric Hydraulic Pump RIGHT",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/elecSwitchLeft",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump3767",
+                "title": "Electric Hydraulic Pump C1",
+                "type": "dialdref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/elecSwitchLeft/anim",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump3l767",
+                "title": "Electric Hydraulic Pump C1",
+                "type": "dialdref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/elecSwitchRight",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump4767",
+                "title": "Electric Hydraulic Pump C2",
+                "type": "dialdref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/elecSwitchRight/anim",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump4l767",
+                "title": "Electric Hydraulic Pump C2",
+                "type": "dialdref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/airSwitch",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump5767",
+                "title": "Electric Hydraulic Pump C2",
+                "type": "dialdref"
+              },
+              {
+                "acts": [
+                  "up",
+                  "dn",
+                  "set",
+                  "chk",
+                  ""
+                ],
+                "dref": "1-sim/hyd/airSwitch/anim",
+                "incr": 1,
+                "max": 2,
+                "min": 0,
+                "name": "elechydpump5l767",
+                "title": "Electric Hydraulic Pump C2",
+                "type": "dialdref"
+              }
+            ],
+            "name": "elechydpumps767"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
                 "dref": "anim/12/button",
                 "name": "enghydpump1",
                 "title": "Engine Hydraulic Pump 1",
@@ -4632,9 +4840,118 @@
                 "name": "enghydpump2l",
                 "title": "Engine Hydraulic Pump 2",
                 "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/8/button",
+                "name": "enghydpump1767",
+                "title": "Engine Hydraulic Pump 1",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/8/button/anim",
+                "name": "enghydpump1l767",
+                "title": "Engine Hydraulic Pump 1",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/11/button",
+                "name": "enghydpump2767",
+                "title": "Engine Hydraulic Pump 2",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/11/button/anim",
+                "name": "enghydpump2l767",
+                "title": "Engine Hydraulic Pump 2",
+                "type": "dataref"
               }
             ],
             "name": "enghydpumps"
+          },
+          {
+            "elements": [
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/8/button",
+                "name": "enghydpump1767",
+                "title": "Engine Hydraulic Pump 1",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/8/button/anim",
+                "name": "enghydpump1l767",
+                "title": "Engine Hydraulic Pump 1",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/11/button",
+                "name": "enghydpump2767",
+                "title": "Engine Hydraulic Pump 2",
+                "type": "dataref"
+              },
+              {
+                "acts": [
+                  "on",
+                  "off",
+                  "tgl",
+                  "set",
+                  "chk"
+                ],
+                "dref": "anim/11/button/anim",
+                "name": "enghydpump2l767",
+                "title": "Engine Hydraulic Pump 2",
+                "type": "dataref"
+              }
+            ],
+            "name": "enghydpumps767"
           },
           {
             "elements": [

@@ -14,9 +14,20 @@
             "setelements": {}
           },
           {
+            "challenge": "*SIMBRIEF / EFB / ACARS",
+            "classname": "ProcedureItem",
+            "response": "LOAD",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "<GND>CHOCKS",
             "classname": "ProcedureItem",
-            "condition": "ng_getAcfPrefs():get(\"general:haschocks\")",
             "response": "SET",
             "role": "ng_firole_SYS",
             "setelements": [
@@ -27,9 +38,29 @@
             ]
           },
           {
+            "challenge": "<GND>STAIRS",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"origin:standtype\") > 1",
+            "nocheck": 1,
+            "response": "SET",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "on",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\") == false and ng_getAppPrefs():get(\"general:sges\")",
+                "element": "sgesstairs"
+              },
+              {
+                "action": "on",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\")",
+                "element": "externalstairs"
+              }
+            ]
+          },
+          {
             "challenge": "<GND>JETWAY",
             "classname": "ProcedureItem",
-            "condition": "ng_getAppPrefs():get(\"general:opensam\")",
+            "condition": "ng_getBriefPrefs():get(\"origin:standtype\") == 1",
             "delay": 3,
             "nocheck": 1,
             "response": "CONNECT",
@@ -37,7 +68,13 @@
             "setelements": [
               {
                 "action": "on",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\")",
                 "element": "samjetwaydock"
+              },
+              {
+                "action": "on",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\") == false",
+                "element": "xpjetwaydock"
               }
             ]
           },
@@ -243,20 +280,6 @@
               {
                 "action": "on",
                 "element": "gpugen1"
-              }
-            ]
-          },
-          {
-            "challenge": "*APU FIRE TEST",
-            "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"origin:standpower\") == 2",
-            "response": "PUSH",
-            "role": "ng_firole_CM2",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "apufiretest",
-                "value": 1
               }
             ]
           },
@@ -500,18 +523,6 @@
             ]
           },
           {
-            "challenge": "*SIMBRIEF / EFB / ACARS",
-            "classname": "ProcedureItem",
-            "response": "SET AND CHECK",
-            "role": "ng_firole_CM1",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "wait"
-              }
-            ]
-          },
-          {
             "challenge": "*ATIS",
             "classname": "ProcedureItem",
             "response": "OBTAIN",
@@ -686,6 +697,20 @@
             ]
           },
           {
+            "challenge": "*APU FIRE TEST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"origin:standpower\") == 2",
+            "response": "PUSH",
+            "role": "ng_firole_CM2",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "apufiretest",
+                "value": 1
+              }
+            ]
+          },
+          {
             "challenge": "*ENGINE FIRE",
             "classname": "ProcedureItem",
             "condition": "ng_getAppPrefs():get(\"general:showstars\")",
@@ -838,6 +863,32 @@
             ]
           },
           {
+            "challenge": "RUDDER TRIM",
+            "classname": "ProcedureItem",
+            "response": "RESET",
+            "role": "ng_firole_CM2",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "ruddertrim",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "challenge": "*CALL FOR PREFLIGHT CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "PREFLIGHT CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -909,19 +960,6 @@
             "setelements": {}
           },
           {
-            "challenge": "RUDDER TRIM",
-            "classname": "ProcedureItem",
-            "response": "RESET",
-            "role": "ng_firole_CM2",
-            "setelements": [
-              {
-                "action": "set",
-                "element": "ruddertrim",
-                "value": 0
-              }
-            ]
-          },
-          {
             "challenge": "==================== FLOW END =====================",
             "classname": "ProcedureItem",
             "nocheck": 1,
@@ -945,7 +983,7 @@
             "setelements": {}
           },
           {
-            "challenge": "PARKING BRAKE",
+            "challenge": "<GND>PARKING BRAKE",
             "classname": "ProcedureItem",
             "response": "ON",
             "role": "ng_firole_CM2",
@@ -979,6 +1017,59 @@
               {
                 "action": "off",
                 "element": "#externaldoors"
+              }
+            ]
+          },
+          {
+            "challenge": "COCKPIT DOOR",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_CM2",
+            "setelements": [
+              {
+                "action": "off",
+                "element": "cockpitdoor"
+              }
+            ]
+          },
+          {
+            "challenge": "<GND>STAIRS",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"origin:standtype\") > 1",
+            "nocheck": 1,
+            "response": "REMOVE",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "off",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\") == false and ng_getAppPrefs():get(\"general:sges\")",
+                "element": "sgesstairs"
+              },
+              {
+                "action": "off",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\")",
+                "element": "externalstairs"
+              }
+            ]
+          },
+          {
+            "challenge": "<GND>JETWAY",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"origin:standtype\") == 1",
+            "delay": 3,
+            "nocheck": 1,
+            "response": "DISCONNECT",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "off",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\")",
+                "element": "samjetwaydock"
+              },
+              {
+                "action": "off",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\") == false",
+                "element": "xpjetwaydock"
               }
             ]
           },
@@ -1118,6 +1209,49 @@
             ]
           },
           {
+            "challenge": "<WAIT>EXTERNAL POWER DISCONNECTED",
+            "classname": "ProcedureItem",
+            "delay": 2,
+            "response": " ",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "off",
+                "element": "gpuconnect"
+              }
+            ]
+          },
+          {
+            "challenge": "EXTERNAL POWER",
+            "classname": "ProcedureItem",
+            "nocheck": 1,
+            "response": "OFF / DISCONNECT",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "off",
+                "element": "gpugen1"
+              },
+              {
+                "action": "off",
+                "element": "gpuconnectb"
+              }
+            ]
+          },
+          {
+            "challenge": "*CALL FOR BEFORE START CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CPT",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "BEFORE START CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -1174,48 +1308,27 @@
             "setelements": {}
           },
           {
-            "challenge": "<WAIT>EXTERNAL POWER DISCONNECTED",
+            "challenge": "==================== FLOW END =====================",
             "classname": "ProcedureItem",
-            "delay": 2,
+            "nocheck": 1,
             "response": " ",
             "role": "ng_firole_SYS",
-            "setelements": [
-              {
-                "action": "off",
-                "element": "gpuconnect"
-              }
-            ]
-          },
+            "setelements": {}
+          }
+        ],
+        "phase": "ng_phase_before_start",
+        "title": "BEFORE START"
+      },
+      {
+        "classname": "ProcedureFlow",
+        "flowitem": [
           {
-            "challenge": "EXTERNAL POWER",
+            "challenge": "==================== FLOW BEGIN =====================",
             "classname": "ProcedureItem",
             "nocheck": 1,
-            "response": "OFF / DISCONNECT",
+            "response": " ",
             "role": "ng_firole_SYS",
-            "setelements": [
-              {
-                "action": "off",
-                "element": "gpugen1"
-              },
-              {
-                "action": "off",
-                "element": "gpuconnectb"
-              }
-            ]
-          },
-          {
-            "challenge": "<GND>JETWAY",
-            "classname": "ProcedureItem",
-            "condition": "ng_getAppPrefs():get(\"general:opensam\")",
-            "nocheck": 1,
-            "response": "DISCONNECT",
-            "role": "ng_firole_SYS",
-            "setelements": [
-              {
-                "action": "on",
-                "element": "samjetwayundock"
-              }
-            ]
+            "setelements": {}
           },
           {
             "challenge": "*START / PUSHBACK CLEARANCE",
@@ -1241,41 +1354,6 @@
                 "element": "wait"
               }
             ]
-          },
-          {
-            "challenge": "COCKPIT DOOR",
-            "classname": "ProcedureItem",
-            "response": " ",
-            "role": "ng_firole_CM2",
-            "setelements": [
-              {
-                "action": "off",
-                "element": "cockpitdoor"
-              }
-            ]
-          },
-          {
-            "challenge": "==================== FLOW END =====================",
-            "classname": "ProcedureItem",
-            "nocheck": 1,
-            "response": " ",
-            "role": "ng_firole_SYS",
-            "setelements": {}
-          }
-        ],
-        "phase": "ng_phase_before_start",
-        "title": "BEFORE START"
-      },
-      {
-        "classname": "ProcedureFlow",
-        "flowitem": [
-          {
-            "challenge": "==================== FLOW BEGIN =====================",
-            "classname": "ProcedureItem",
-            "nocheck": 1,
-            "response": " ",
-            "role": "ng_firole_SYS",
-            "setelements": {}
           },
           {
             "challenge": "ENG MODE SELECTOR",
@@ -1321,6 +1399,12 @@
             "role": "ng_firole_CM1",
             "setelements": [
               {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:engcallouts\")",
+                "element": "spkstarteng1",
+                "nocheck": 1
+              },
+              {
                 "action": "on",
                 "element": "engstrtlvr1",
                 "nocheck": 1
@@ -1329,10 +1413,6 @@
                 "action": "chk",
                 "element": "_eng1n2",
                 "fcheck": "function (a) return a>50 end"
-              },
-              {
-                "action": "set",
-                "element": "startineng1"
               }
             ]
           },
@@ -1355,6 +1435,12 @@
             "role": "ng_firole_CM1",
             "setelements": [
               {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:engcallouts\")",
+                "element": "spkstarteng2",
+                "nocheck": 1
+              },
+              {
                 "action": "on",
                 "element": "engstrtlvr2",
                 "nocheck": 1
@@ -1363,10 +1449,6 @@
                 "action": "chk",
                 "element": "_eng2n2",
                 "fcheck": "function (a) return a>50 end"
-              },
-              {
-                "action": "set",
-                "element": "startineng2"
               }
             ]
           },
@@ -1390,6 +1472,12 @@
             "response": " ",
             "role": "ng_firole_CM1",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:engcallouts\")",
+                "element": "spkstarteng3",
+                "nocheck": 1
+              },
               {
                 "action": "on",
                 "element": "engstrtlvr3",
@@ -1422,6 +1510,12 @@
             "response": " ",
             "role": "ng_firole_CM1",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:engcallouts\")",
+                "element": "spkstarteng4",
+                "nocheck": 1
+              },
               {
                 "action": "on",
                 "element": "engstrtlvr4",
@@ -1577,6 +1671,19 @@
             ]
           },
           {
+            "challenge": "*CALL FOR AFTER START CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "AFTER START CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -1628,19 +1735,6 @@
             "setelements": {}
           },
           {
-            "challenge": "*PARKING BRAKE",
-            "classname": "ProcedureItem",
-            "response": "SET AFTER PUSH",
-            "role": "ng_firole_CM1",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "parkbrake",
-                "value": 1
-              }
-            ]
-          },
-          {
             "challenge": "==================== FLOW END =====================",
             "classname": "ProcedureItem",
             "nocheck": 1,
@@ -1650,7 +1744,7 @@
           }
         ],
         "phase": "ng_phase_before_start",
-        "title": "ENGINE START"
+        "title": "PUSHBACK & ENGINE START"
       },
       {
         "classname": "ProcedureFlow",
@@ -1664,44 +1758,29 @@
             "setelements": {}
           },
           {
-            "challenge": "FLAPS",
+            "challenge": "*PARKING BRAKE",
             "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"takeoff:selectedflaps\") == 1",
-            "response": "UP",
-            "role": "ng_firole_CM2",
+            "response": "SET AFTER PUSH",
+            "role": "ng_firole_CM1",
             "setelements": [
               {
-                "action": "set",
-                "element": "flapset",
-                "value": 0
+                "action": "chk",
+                "element": "parkbrake",
+                "value": 1
               }
             ]
           },
           {
             "challenge": "FLAPS",
             "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"takeoff:selectedflaps\") == 2",
-            "response": "1+F",
-            "role": "ng_firole_CM2",
+            "response": "FOR TAKEOFF",
+            "role": "ng_firole_FO",
             "setelements": [
               {
                 "action": "set",
                 "element": "flapset",
-                "value": 0.25
-              }
-            ]
-          },
-          {
-            "challenge": "FLAPS",
-            "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"takeoff:selectedflaps\") == 3",
-            "response": "2",
-            "role": "ng_firole_CM2",
-            "setelements": [
-              {
-                "action": "set",
-                "element": "flapset",
-                "value": 0.5
+                "fvalue": "ng_split(ng_getAcfPrefs():get(\"controls:flapspos\"),\"|\")[tonumber(ng_split(ng_getAcfPrefs():get(\"controls:toflapsind\"),\"|\")[ng_getBriefPrefs():get(\"takeoff:selectedflaps\")+1])+1]",
+                "nocheck": 1
               }
             ]
           },
@@ -1825,6 +1904,18 @@
             ]
           },
           {
+            "challenge": "*TAXI CLEARANCE",
+            "classname": "ProcedureItem",
+            "response": "OBTAINED",
+            "role": "ng_firole_PF",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "TAXI CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -1892,18 +1983,6 @@
             "response": "COMPLETED",
             "role": "ng_firole_CM2",
             "setelements": {}
-          },
-          {
-            "challenge": "*TAXI CLEARANCE",
-            "classname": "ProcedureItem",
-            "response": "OBTAINED",
-            "role": "ng_firole_PF",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "wait"
-              }
-            ]
           },
           {
             "challenge": "*START TAXI",
@@ -2076,6 +2155,19 @@
             ]
           },
           {
+            "challenge": "*CALL FOR LINE-UP CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "LINE-UP CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -2142,6 +2234,18 @@
             "setelements": {}
           },
           {
+            "challenge": "*TAKEOFF",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "SET TIMER",
             "classname": "ProcedureItem",
             "nocheck": 1,
@@ -2155,11 +2259,51 @@
             ]
           },
           {
+            "challenge": "<WAIT>V1",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_CM2",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "spkthrustset"
+              },
+              {
+                "action": "chk",
+                "element": "_airspeed",
+                "fcheck": "function (a) return a>=ng_getBriefPrefs():get(\"takeoff:rwyv1\") end"
+              }
+            ]
+          },
+          {
+            "challenge": "<WAIT>VR",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_FO",
+            "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:vspdcallouts\")",
+                "element": "spkv1"
+              },
+              {
+                "action": "chk",
+                "element": "_airspeed",
+                "fcheck": "function (a) return a>=ng_getBriefPrefs():get(\"takeoff:rwyv1\") end"
+              }
+            ]
+          },
+          {
             "challenge": "*CALL GEAR UP",
             "classname": "ProcedureItem",
             "response": " ",
             "role": "ng_firole_CM1",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:vspdcallouts\")",
+                "element": "spkrotatego"
+              },
               {
                 "action": "chk",
                 "element": "wait"
@@ -2172,6 +2316,11 @@
             "response": "UP",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:gearcallouts\")",
+                "element": "spkgearup"
+              },
               {
                 "action": "off",
                 "element": "gearhandle"
@@ -2205,7 +2354,8 @@
               },
               {
                 "action": "set",
-                "element": "spdchkflap3"
+                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
+                "element": "spkcheckflaps3"
               }
             ]
           },
@@ -2236,7 +2386,7 @@
               },
               {
                 "action": "set",
-                "element": "spdchkflap2"
+                "element": "spkcheckflaps2"
               }
             ]
           },
@@ -2267,7 +2417,7 @@
               },
               {
                 "action": "set",
-                "element": "spdchkflap1"
+                "element": "spkcheckflaps1"
               }
             ]
           },
@@ -2298,7 +2448,7 @@
               },
               {
                 "action": "set",
-                "element": "spdchkflapup"
+                "element": "spkcheckflapsup"
               }
             ]
           },
@@ -2368,6 +2518,11 @@
             "setelements": [
               {
                 "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spktransalt"
+              },
+              {
+                "action": "set",
                 "element": "barovalue1",
                 "value": 29.92
               },
@@ -2410,6 +2565,11 @@
             "response": "OFF",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spk10k"
+              },
               {
                 "action": "off",
                 "element": "#alllandlights"
@@ -2460,6 +2620,11 @@
             "response": "SET",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spktransalt"
+              },
               {
                 "action": "set",
                 "element": "barovalue1",
@@ -2657,6 +2822,7 @@
             "challenge": "ENGINE ANTI-ICE",
             "classname": "ProcedureItem",
             "condition": "ng_getBriefPrefs():get(\"landing:selectedaice\") >= 2",
+            "nocheck": 1,
             "response": "ON",
             "role": "ng_firole_CM2",
             "setelements": [
@@ -2687,6 +2853,7 @@
             "challenge": "WING ANTI-ICE",
             "classname": "ProcedureItem",
             "condition": "ng_getBriefPrefs():get(\"landing:selectedaice\") == 3",
+            "nocheck": 1,
             "response": "ON",
             "role": "ng_firole_CM2",
             "setelements": [
@@ -2716,6 +2883,11 @@
             "response": "SET",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spktranslvl"
+              },
               {
                 "action": "off",
                 "element": "barostd1"
@@ -2759,6 +2931,11 @@
             "response": "ON",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spk10k"
+              },
               {
                 "action": "on",
                 "element": "#alllandlights"
@@ -2821,6 +2998,11 @@
             "response": "SET",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:transcallouts\")",
+                "element": "spktranslvl"
+              },
               {
                 "action": "off",
                 "element": "barostd1"
@@ -2915,6 +3097,19 @@
               {
                 "action": "on",
                 "element": "#rwylights"
+              }
+            ]
+          },
+          {
+            "challenge": "*CALL FOR APPROACH CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CM1",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
               }
             ]
           },
@@ -3026,12 +3221,13 @@
             "setelements": [
               {
                 "action": "set",
-                "element": "flapset",
-                "value": 0.25
+                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
+                "element": "spkcheckflaps1"
               },
               {
                 "action": "set",
-                "element": "spdchkflap1"
+                "element": "flapset",
+                "value": 0.25
               }
             ]
           },
@@ -3055,12 +3251,13 @@
             "setelements": [
               {
                 "action": "set",
-                "element": "flapset",
-                "value": 0.5
+                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
+                "element": "spkcheckflaps2"
               },
               {
                 "action": "set",
-                "element": "spdchkflap2"
+                "element": "flapset",
+                "value": 0.5
               }
             ]
           },
@@ -3082,6 +3279,11 @@
             "response": "DOWN",
             "role": "ng_firole_CM2",
             "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:gearcallouts\")",
+                "element": "spkgeardown"
+              },
               {
                 "action": "on",
                 "element": "gearhandle"
@@ -3110,12 +3312,13 @@
             "setelements": [
               {
                 "action": "set",
-                "element": "flapset",
-                "value": 0.75
+                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
+                "element": "spkcheckflaps3"
               },
               {
                 "action": "set",
-                "element": "spdchkflap3"
+                "element": "flapset",
+                "value": 0.75
               }
             ]
           },
@@ -3141,12 +3344,13 @@
             "setelements": [
               {
                 "action": "set",
-                "element": "flapset",
-                "value": 1
+                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
+                "element": "spkcheckflaps4"
               },
               {
                 "action": "set",
-                "element": "spdchkflap4"
+                "element": "flapset",
+                "value": 1
               }
             ]
           },
@@ -3594,7 +3798,7 @@
             ]
           },
           {
-            "challenge": "*PARKING BRAKE",
+            "challenge": "<GND>PARKING BRAKE",
             "classname": "ProcedureItem",
             "response": "SET",
             "role": "ng_firole_CM1",
@@ -3602,6 +3806,18 @@
               {
                 "action": "on",
                 "element": "parkbrake"
+              }
+            ]
+          },
+          {
+            "challenge": "<GND>CHOCKS",
+            "classname": "ProcedureItem",
+            "response": "SET",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "on",
+                "element": "chocks"
               }
             ]
           },
@@ -3633,6 +3849,7 @@
           {
             "challenge": "APU BLEED",
             "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standpower\") == 1",
             "response": "ON",
             "role": "ng_firole_CM2",
             "setelements": [
@@ -3645,12 +3862,40 @@
           {
             "challenge": "APU GEN",
             "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standpower\") == 1",
             "response": "ON",
             "role": "ng_firole_CM2",
             "setelements": [
               {
                 "action": "on",
                 "element": "apugen1"
+              }
+            ]
+          },
+          {
+            "challenge": "<WAIT>CONNECT EXTERNAL POWER",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standpower\") == 2",
+            "response": " ",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "on",
+                "element": "gpuconnect"
+              }
+            ]
+          },
+          {
+            "challenge": "<WAIT>EXT PWR A",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standpower\") == 2",
+            "delay": 1,
+            "response": "ON BUS",
+            "role": "ng_firole_CM2",
+            "setelements": [
+              {
+                "action": "on",
+                "element": "gpugen1"
               }
             ]
           },
@@ -3673,31 +3918,6 @@
             ]
           },
           {
-            "challenge": "<WAIT>CONNECT EXTERNAL POWER",
-            "classname": "ProcedureItem",
-            "response": " ",
-            "role": "ng_firole_SYS",
-            "setelements": [
-              {
-                "action": "on",
-                "element": "gpuconnect"
-              }
-            ]
-          },
-          {
-            "challenge": "<WAIT>EXT PWR A",
-            "classname": "ProcedureItem",
-            "delay": 1,
-            "response": "ON BUS",
-            "role": "ng_firole_CM2",
-            "setelements": [
-              {
-                "action": "on",
-                "element": "gpugen1"
-              }
-            ]
-          },
-          {
             "challenge": "BEACON",
             "classname": "ProcedureItem",
             "response": "OFF",
@@ -3706,6 +3926,47 @@
               {
                 "action": "off",
                 "element": "#beacons"
+              }
+            ]
+          },
+          {
+            "challenge": "<GND>STAIRS",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standtype\") > 1",
+            "nocheck": 1,
+            "response": "SET",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "on",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\") == false and ng_getAppPrefs():get(\"general:sges\")",
+                "element": "sgesstairs"
+              },
+              {
+                "action": "on",
+                "condition": "ng_getAcfPrefs():get(\"general:hasstairs\")",
+                "element": "externalstairs"
+              }
+            ]
+          },
+          {
+            "challenge": "<GND>JETWAY",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"destination:standtype\") == 1",
+            "delay": 3,
+            "nocheck": 1,
+            "response": "CONNECT",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "on",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\")",
+                "element": "samjetwaydock"
+              },
+              {
+                "action": "on",
+                "condition": "ng_getAppPrefs():get(\"general:opensam\") == false",
+                "element": "xpjetwaydock"
               }
             ]
           },
@@ -3769,20 +4030,6 @@
             "response": "AS REQUIRED",
             "role": "ng_firole_CM1",
             "setelements": {}
-          },
-          {
-            "challenge": "<GND>JETWAY",
-            "classname": "ProcedureItem",
-            "condition": "ng_getAppPrefs():get(\"general:opensam\")",
-            "nocheck": 1,
-            "response": "CONNECT",
-            "role": "ng_firole_SYS",
-            "setelements": [
-              {
-                "action": "on",
-                "element": "samjetwaydock"
-              }
-            ]
           },
           {
             "challenge": "<GND>DOORS",
@@ -3904,6 +4151,19 @@
             ]
           },
           {
+            "challenge": "*CALL FOR PARKING CHECKLIST",
+            "classname": "ProcedureItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": " ",
+            "role": "ng_firole_CPT",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
             "challenge": "PARKING CHECKLIST",
             "classname": "ChecklistItem",
             "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
@@ -3988,7 +4248,7 @@
             "setelements": {}
           },
           {
-            "challenge": "*PARKING BRAKE",
+            "challenge": "<GND>PARKING BRAKE",
             "classname": "ProcedureItem",
             "response": "CHECK ON",
             "role": "ng_firole_CM1",
@@ -4190,6 +4450,27 @@
             "response": "COMPLETED",
             "role": "ng_firole_CM2",
             "setelements": {}
+          },
+          {
+            "challenge": "<GND>DOORS",
+            "classname": "ProcedureItem",
+            "delay": 8,
+            "response": "CLOSED",
+            "role": "ng_firole_SYS",
+            "setelements": [
+              {
+                "action": "off",
+                "element": "#externaldoors"
+              },
+              {
+                "action": "off",
+                "element": "cockpitdoor"
+              },
+              {
+                "action": "on",
+                "element": "doorlock"
+              }
+            ]
           },
           {
             "challenge": "==================== FLOW END =====================",

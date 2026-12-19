@@ -91,10 +91,12 @@
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "doorfcargo"
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "dooracargo"
               },
               {
@@ -122,6 +124,21 @@
                 "action": "on",
                 "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "freighterdoor"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "doorfcargo767"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "dooracargo767"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "freighterdoor767"
               }
             ]
           },
@@ -158,11 +175,25 @@
             "setelements": [
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#elechydpumps"
               },
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#enghydpumps"
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767",
+                "value": 0
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767",
+                "value": 0
               }
             ]
           },
@@ -682,11 +713,23 @@
             "setelements": [
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#elechydpumps"
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#enghydpumps"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767"
+              },
+              {
+                "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767"
               }
             ]
           },
@@ -1305,11 +1348,25 @@
             "setelements": [
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#elechydpumps"
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#enghydpumps"
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767",
+                "value": 1
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767",
+                "value": 1
               }
             ]
           },
@@ -1903,11 +1960,25 @@
             "setelements": [
               {
                 "action": "on",
-                "element": "#enghydpumps"
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
+                "element": "#elechydpumps"
               },
               {
                 "action": "on",
-                "element": "#elechydpumps"
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
+                "element": "#enghydpumps"
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767",
+                "value": 1
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767",
+                "value": 1
               }
             ]
           },
@@ -2612,40 +2683,7 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 15 210KT",
-            "classname": "ProcedureItem",
-            "condition": "get(\"sim/cockpit2/controls/flap_handle_request_ratio\") > 0.5",
-            "response": " ",
-            "role": "ng_firole_PF",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "wait"
-              }
-            ]
-          },
-          {
-            "challenge": "FLAPS",
-            "classname": "ProcedureItem",
-            "condition": "get(\"sim/cockpit2/controls/flap_handle_request_ratio\") > 0.5",
-            "response": "15",
-            "role": "ng_firole_PNF",
-            "setelements": [
-              {
-                "action": "set",
-                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
-                "element": "spkcheckflaps15"
-              },
-              {
-                "action": "set",
-                "element": "flapset",
-                "nocheck": 1,
-                "value": 0.5
-              }
-            ]
-          },
-          {
-            "challenge": "*CALL FOR FLAPS 5 220KTS",
+            "challenge": "*CALL FOR FLAPS 5 150 KT",
             "classname": "ProcedureItem",
             "condition": "get(\"sim/cockpit2/controls/flap_handle_request_ratio\") > 0.333333",
             "response": " ",
@@ -2678,7 +2716,7 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 1 230KTS",
+            "challenge": "*CALL FOR FLAPS 1 170 KT",
             "classname": "ProcedureItem",
             "condition": "get(\"sim/cockpit2/controls/flap_handle_request_ratio\") > 0.166667",
             "response": " ",
@@ -2711,7 +2749,7 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS UP 230KT",
+            "challenge": "*CALL FOR FLAPS UP 190 KT",
             "classname": "ProcedureItem",
             "condition": "get(\"sim/cockpit2/controls/flap_handle_request_ratio\") > 0",
             "response": " ",
@@ -2957,6 +2995,19 @@
               {
                 "action": "on",
                 "element": "barostd2"
+              }
+            ]
+          },
+          {
+            "challenge": "SEATBELT SIGNS",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_FO",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "seatbelts",
+                "value": 0
               }
             ]
           },
@@ -3506,7 +3557,7 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 1 230KT",
+            "challenge": "*CALL FOR FLAPS 1 210 KT",
             "classname": "ProcedureItem",
             "response": " ",
             "role": "ng_firole_CPT",
@@ -3537,7 +3588,7 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 5 225KT",
+            "challenge": "*CALL FOR FLAPS 5 190 KT",
             "classname": "ProcedureItem",
             "response": " ",
             "role": "ng_firole_CPT",
@@ -3568,38 +3619,7 @@
             ]
           },
           {
-            "challenge": "*CALL FLAPS 15 195KT",
-            "classname": "ProcedureItem",
-            "delay": 1,
-            "response": " ",
-            "role": "ng_firole_PF",
-            "setelements": [
-              {
-                "action": "chk",
-                "element": "wait"
-              }
-            ]
-          },
-          {
-            "challenge": "FLAPS",
-            "classname": "ProcedureItem",
-            "response": "15",
-            "role": "ng_firole_FO",
-            "setelements": [
-              {
-                "action": "set",
-                "condition": "ng_getAcfPrefs():get(\"speak:flapcallouts\")",
-                "element": "spkcheckflaps15"
-              },
-              {
-                "action": "set",
-                "element": "flapset",
-                "value": 0.5
-              }
-            ]
-          },
-          {
-            "challenge": "*CALL GEAR DOWN",
+            "challenge": "*CALL GEAR DOWN AT GS INTERCEPT",
             "classname": "ProcedureItem",
             "response": " ",
             "role": "ng_firole_PF",
@@ -3628,9 +3648,8 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 20 195KT",
+            "challenge": "*CALL FOR FLAPS 20 170 KT",
             "classname": "ProcedureItem",
-            "condition": "false",
             "response": " ",
             "role": "ng_firole_CPT",
             "setelements": [
@@ -3643,7 +3662,6 @@
           {
             "challenge": "FLAPS",
             "classname": "ProcedureItem",
-            "condition": "false",
             "response": "20",
             "role": "ng_firole_FO",
             "setelements": [
@@ -3660,8 +3678,22 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 25 190KT",
+            "challenge": "SPEEDBRAKES",
             "classname": "ProcedureItem",
+            "response": "ARMED",
+            "role": "ng_firole_CPT",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "speedbrake",
+                "fvalue": "ng_getAcfPrefs():get(\"controls:spdbreakapos\")"
+              }
+            ]
+          },
+          {
+            "challenge": "*CALL FOR FLAPS 25 150 KT + WIND",
+            "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") == 1",
             "response": " ",
             "role": "ng_firole_CPT",
             "setelements": [
@@ -3674,6 +3706,7 @@
           {
             "challenge": "FLAPS",
             "classname": "ProcedureItem",
+            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") == 1",
             "response": "25",
             "role": "ng_firole_FO",
             "setelements": [
@@ -3691,9 +3724,9 @@
             ]
           },
           {
-            "challenge": "*CALL FOR FLAPS 30 185KT",
+            "challenge": "*CALL FOR FLAPS 30 150 KT + WIND",
             "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") >= 1",
+            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") > 1",
             "response": " ",
             "role": "ng_firole_CPT",
             "setelements": [
@@ -3706,7 +3739,7 @@
           {
             "challenge": "FLAPS",
             "classname": "ProcedureItem",
-            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") >= 1",
+            "condition": "ng_getBriefPrefs():get(\"landing:selectedflaps\") > 1",
             "response": "30",
             "role": "ng_firole_FO",
             "setelements": [
@@ -3720,19 +3753,6 @@
                 "element": "flapset",
                 "nocheck": 1,
                 "value": 1
-              }
-            ]
-          },
-          {
-            "challenge": "SPEEDBRAKES",
-            "classname": "ProcedureItem",
-            "response": "ARMED",
-            "role": "ng_firole_CPT",
-            "setelements": [
-              {
-                "action": "set",
-                "element": "speedbrake",
-                "fvalue": "ng_getAcfPrefs():get(\"controls:spdbreakapos\")"
               }
             ]
           },
@@ -3800,9 +3820,9 @@
             "role": "ng_firole_PNF",
             "setelements": [
               {
-                "action": "chk",
+                "action": "set",
                 "element": "speedbrake",
-                "fvalue": "ng_getAcfPrefs():get(\"controls:spdbreakapos\")"
+                "value": 0
               }
             ]
           },
@@ -3912,6 +3932,52 @@
             ]
           },
           {
+            "challenge": "GA AUTOTHRUST",
+            "classname": "ProcedureItem",
+            "condition": "ng_get_active_prefs():get(\"autopilot:sopapatonoff\") and ng_get_active_prefs():get(\"autopilot:atoffwithap\")",
+            "response": "ON",
+            "role": "ng_firole_PF",
+            "setelements": [
+              {
+                "action": "on",
+                "element": "autothrottle"
+              }
+            ]
+          },
+          {
+            "challenge": "GA TOGA MODE",
+            "classname": "ProcedureItem",
+            "condition": "ng_get_active_prefs():get(\"autopilot:hastogamode\")",
+            "delay": 2,
+            "response": "SET",
+            "role": "ng_firole_PF",
+            "setelements": [
+              {
+                "action": "tgl",
+                "element": "athrtogamode"
+              }
+            ]
+          },
+          {
+            "challenge": "GA FLAPS 20",
+            "classname": "ProcedureItem",
+            "delay": 6,
+            "response": "SET",
+            "role": "ng_firole_FO",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "flapset",
+                "nocheck": 1,
+                "value": 0.333333
+              },
+              {
+                "action": "set",
+                "element": "spkcheckflaps20"
+              }
+            ]
+          },
+          {
             "challenge": "GA GLARESHIELD",
             "classname": "ProcedureItem",
             "nocheck": 1,
@@ -3932,6 +3998,35 @@
                 "action": "set",
                 "element": "speedsel",
                 "fvalue": "225"
+              }
+            ]
+          },
+          {
+            "challenge": "*CALL GEAR UP ON POSITIVE CLIMB",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_PF",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
+            "challenge": "GEAR",
+            "classname": "ProcedureItem",
+            "response": "UP",
+            "role": "ng_firole_PNF",
+            "setelements": [
+              {
+                "action": "set",
+                "condition": "ng_getAcfPrefs():get(\"speak:gearcallouts\")",
+                "element": "spkgearup"
+              },
+              {
+                "action": "off",
+                "element": "gearhandle"
               }
             ]
           },
@@ -3973,34 +4068,7 @@
             ]
           },
           {
-            "challenge": "GA AUTOTHRUST",
-            "classname": "ProcedureItem",
-            "condition": "ng_get_active_prefs():get(\"autopilot:sopapatonoff\") and ng_get_active_prefs():get(\"autopilot:atoffwithap\")",
-            "response": "OFF",
-            "role": "ng_firole_PF",
-            "setelements": [
-              {
-                "action": "on",
-                "element": "autothrottle"
-              }
-            ]
-          },
-          {
-            "challenge": "GA TOGA MODE",
-            "classname": "ProcedureItem",
-            "condition": "ng_get_active_prefs():get(\"autopilot:hastogamode\")",
-            "delay": 2,
-            "response": "SET",
-            "role": "ng_firole_PF",
-            "setelements": [
-              {
-                "action": "tgl",
-                "element": "athrtogamode"
-              }
-            ]
-          },
-          {
-            "challenge": "*GA CALL FOR FLAPS 5",
+            "challenge": "*GA CALL FOR FLAPS 5 AT 150 KT",
             "classname": "ProcedureItem",
             "response": " ",
             "role": "ng_firole_CPT",
@@ -4014,7 +4082,7 @@
           {
             "challenge": "GA FLAPS 5",
             "classname": "ProcedureItem",
-            "delay": 6,
+            "delay": 2,
             "response": "SET",
             "role": "ng_firole_FO",
             "setelements": [
@@ -4025,6 +4093,121 @@
                 "value": 0.333333
               }
             ]
+          },
+          {
+            "challenge": "*GA CALL FOR FLAPS 1 AT 170 KT",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_CPT",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
+            "challenge": "GA FLAPS 1",
+            "classname": "ProcedureItem",
+            "delay": 2,
+            "response": "SET",
+            "role": "ng_firole_FO",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "flapset",
+                "nocheck": 1,
+                "value": 0.16599999368191
+              }
+            ]
+          },
+          {
+            "challenge": "*GA CALL FOR FLAPS UP AT 190 KT",
+            "classname": "ProcedureItem",
+            "response": " ",
+            "role": "ng_firole_CPT",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "wait"
+              }
+            ]
+          },
+          {
+            "challenge": "GA CALL FOR FLAPS UP",
+            "classname": "ProcedureItem",
+            "delay": 2,
+            "response": "SET",
+            "role": "ng_firole_FO",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "flapset",
+                "nocheck": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "challenge": "AFTER TAKEOFF CHECKLIST",
+            "classname": "ChecklistItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "delay": 1,
+            "response": " ",
+            "role": "ng_firole_PNF",
+            "setelements": {}
+          },
+          {
+            "challenge": "LANDING GEAR",
+            "classname": "ChecklistItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": "UP & OFF",
+            "role": "ng_firole_PNF",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "gearhandle",
+                "value": 0.5
+              }
+            ]
+          },
+          {
+            "challenge": "FLAPS",
+            "classname": "ChecklistItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": "UP",
+            "role": "ng_firole_PNF",
+            "setelements": [
+              {
+                "action": "chk",
+                "element": "flapset",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "challenge": "SPEEDBRAKES",
+            "classname": "ChecklistItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "response": "RETRACTED",
+            "role": "ng_firole_PNF",
+            "setelements": [
+              {
+                "action": "set",
+                "element": "speedbrake",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "challenge": "AFTER TAKEOFF CHECKLIST",
+            "classname": "ChecklistItem",
+            "condition": "ng_getAppPrefs():get(\"general:usechecklist\")",
+            "delay": 1,
+            "nocheck": 1,
+            "response": "COMPLETED",
+            "role": "ng_firole_PNF",
+            "setelements": {}
           },
           {
             "challenge": "==================== FLOW END =====================",
@@ -4565,14 +4748,16 @@
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "doorfcargo"
               },
               {
                 "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "dooracargo"
               },
               {
-                "action": "off",
+                "action": "on",
                 "element": "doorl2"
               },
               {
@@ -4590,7 +4775,27 @@
               },
               {
                 "action": "on",
+                "element": "cockpitdoor"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
                 "element": "freighterdoor"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "doorfcargo767"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "dooracargo767"
+              },
+              {
+                "action": "on",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\" and get(\"sim/aircraft2/metadata/is_cargo\") == 1",
+                "element": "freighterdoor767"
               }
             ]
           },
@@ -4638,11 +4843,25 @@
             "setelements": [
               {
                 "action": "off",
-                "element": "#enghydpumps"
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
+                "element": "#elechydpumps"
               },
               {
                 "action": "off",
-                "element": "#elechydpumps"
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
+                "element": "#enghydpumps"
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767",
+                "value": 0
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767",
+                "value": 0
               }
             ]
           },
@@ -4731,11 +4950,23 @@
             "setelements": [
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#elechydpumps"
               },
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#enghydpumps"
+              },
+              {
+                "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767"
+              },
+              {
+                "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767"
               }
             ]
           },
@@ -4854,11 +5085,25 @@
             "setelements": [
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#elechydpumps"
               },
               {
                 "action": "off",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B752\"",
                 "element": "#enghydpumps"
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#enghydpumps767",
+                "value": 0
+              },
+              {
+                "action": "set",
+                "condition": "get(\"sim/cockpit2/tcas/targets/icao_type\") == \"B763\"",
+                "element": "#elechydpumps767",
+                "value": 0
               }
             ]
           },
